@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 215, 85, 0.16), transparent 28rem),
+        radial-gradient(circle at 20% 80%, rgba(255, 181, 42, 0.1), transparent 22rem),
+        linear-gradient(145deg, #050505 0%, #101010 42%, #000 100%);
+      color: #fff;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .stage {
+      width: min(92vw, 900px);
+      min-height: min(70vh, 520px);
+      display: grid;
+      place-items: center;
+      position: relative;
+      isolation: isolate;
+      border: 1px solid rgba(255, 217, 112, 0.28);
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        rgba(10, 10, 10, 0.86);
+      box-shadow:
+        0 35px 100px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(255, 209, 82, 0.14);
+      backdrop-filter: blur(18px);
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 219, 97, 0.16);
+      pointer-events: none;
+    }
+
+    .stage::after {
+      content: "";
+      position: absolute;
+      width: 60%;
+      height: 2px;
+      top: 22%;
+      left: 20%;
+      background: linear-gradient(90deg, transparent, rgba(255, 229, 139, 0.95), transparent);
+      filter: blur(0.4px);
+      opacity: 0.8;
+      animation: shine-line 3.5s ease-in-out infinite;
+    }
+
+    .headline {
+      position: relative;
+      z-index: 1;
+      padding: 0 24px;
+      text-align: center;
+      font-size: clamp(4rem, 13vw, 9.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: 0;
+      color: transparent;
+      background:
+        linear-gradient(90deg, #8a5c06 0%, #ffe896 20%, #fff7ca 38%, #d79a1b 58%, #fff0a6 76%, #9c680b 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow:
+        0 0 12px rgba(255, 213, 79, 0.45),
+        0 0 36px rgba(255, 182, 39, 0.3),
+        0 10px 30px rgba(0, 0, 0, 0.75);
+      animation: gold-flow 4s linear infinite;
+    }
+
+    .headline::before {
+      content: "Hello World";
+      position: absolute;
+      inset: 0;
+      padding: 0 24px;
+      color: rgba(255, 255, 255, 0.38);
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 55%);
+      filter: blur(0.5px);
+      pointer-events: none;
+    }
+
+    .spark {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff4bd;
+      box-shadow: 0 0 16px #ffd453, 0 0 34px rgba(255, 195, 49, 0.8);
+      opacity: 0.9;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+
+    .spark:nth-child(1) {
+      top: 24%;
+      left: 17%;
+    }
+
+    .spark:nth-child(2) {
+      top: 31%;
+      right: 18%;
+      animation-delay: 0.8s;
+      transform: scale(0.7);
+    }
+
+    .spark:nth-child(3) {
+      bottom: 23%;
+      left: 27%;
+      animation-delay: 1.5s;
+      transform: scale(0.55);
+    }
+
+    .spark:nth-child(4) {
+      bottom: 27%;
+      right: 26%;
+      animation-delay: 2.1s;
+      transform: scale(0.8);
+    }
+
+    @keyframes gold-flow {
+      from {
+        background-position: 0% 50%;
+      }
+
+      to {
+        background-position: 220% 50%;
+      }
+    }
+
+    @keyframes shine-line {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scaleX(0.7);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.65);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Glossy gold Hello World display">
+    <span class="spark"></span>
+    <span class="spark"></span>
+    <span class="spark"></span>
+    <span class="spark"></span>
+    <h1 class="headline">Hello World</h1>
+  </main>
+</body>
+</html>
